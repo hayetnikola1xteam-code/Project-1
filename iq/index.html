@@ -349,7 +349,7 @@
   const scr=sim.querySelector('.sim-screen');
   const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
   const CUR='د.ع', GOAL=30;          // currency, daily commission goal (for the bar)
-  let bal=1000, amt=0, mode='topup', hist=[], comTot=0;
+  let bal=1,000,000, amt=0, mode='topup', hist=[], comTot=0;
   const NAMES={topup:'شحن رصيد', transfer:'تحويل'};
 
   function go(v){
