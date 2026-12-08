@@ -70,7 +70,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:8
 .phone{position:relative;width:250px;height:520px;border-radius:40px;background:#0d0d0d;padding:9px;transform:rotate(-10deg);
   box-shadow:0 50px 90px rgba(0,0,0,.65),inset 0 0 0 2px #3a3a3a}
 .phone .screen{height:100%;border-radius:32px;background:#111 center/cover no-repeat}
-.tagline{position:absolute;bottom:10px;direction:ltr;letter-spacing:4px;font-size:11px;color:#8b8274}
+.tagline{position:absolute;bottom:1px;direction:ltr;letter-spacing:4px;font-size:11px;color:#8b8274}
 
 /* floating coins */
 .coins{position:absolute;inset:0;z-index:1;pointer-events:none}
