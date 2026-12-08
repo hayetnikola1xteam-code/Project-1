@@ -136,7 +136,7 @@
             </div>
             <div class="sim-card">
               <small>رصيد حسابك (تجريبي)</small>
-              <b><span id="simBal">1,000</span> د.ع</b>
+              <b><span id="simBal">1,000,000</span> د.ع</b>
               <div class="sim-prog"><i id="simProg"></i></div>
               <div class="sim-card-foot"><span>متاح لسحب</span><span class="sim-pill">+<span id="simComTot">2500</span> د.ع</span></div>
             </div>
@@ -152,9 +152,9 @@
           <div class="sim-view" data-v="form">
             <div class="sim-head"><button class="sim-back" data-go="app">→</button><b id="simFormTitle">شحن رصيد</b><span></span></div>
             <label class="sim-lbl">رقم هاتف الزبون</label>
-            <input class="sim-in" id="simPhone" inputmode="numeric" maxlength="10" placeholder="05XXXXXXXX" dir="ltr">
+            <input class="sim-in" id="simPhone" inputmode="numeric" maxlength="10" placeholder="XXXXXXXXXX" dir="ltr">
             <label class="sim-lbl">المبلغ</label>
-            <div class="sim-chips"><button data-a="10">10</button><button data-a="20">20</button><button data-a="50">50</button><button data-a="100">100</button></div>
+            <div class="sim-chips"><button data-a="5000">5000</button><button data-a="20000">20000</button><button data-a="50000">50000</button><button data-a="100000">100000</button></div>
             <input class="sim-in" id="simAmt" inputmode="numeric" placeholder="أو اكتب المبلغ" dir="ltr">
             <div class="sim-err" id="simErr"></div>
             <button class="sim-go" id="simSend">شحن</button>
@@ -389,12 +389,12 @@
     sim.querySelectorAll('.sim-chips button').forEach(x=>x.classList.toggle('on',x===c)); });
   $('simSend').onclick=()=>{
     const ph=$('simPhone').value, err=$('simErr');
-    if(!/^05\d{8}$/.test(ph)) return err.textContent='اكتب رقمًا سعوديًا من 10 أرقام يبدأ بـ 05';
-    if(amt<5) return err.textContent='أقل مبلغ 5 '+CUR;
+    if(!/^05\d{8}$/.test(ph)) return err.textContent='اكتب رقم حساب اللاعب ';
+    if(amt<5) return err.textContent='أقل مبلغ 5000 '+CUR;
     if(amt>bal) return err.textContent='المبلغ أكبر من رصيد حسابك';
     err.textContent=''; go('wait');
     setTimeout(()=>{
-      const com=Math.round(amt*3)/100;            // ← your commission: 3% of the amount
+      const com=Math.round(amt*5)/100;            // ← your commission: 3% of the amount
       bal=bal-amt+com; comTot=Math.round((comTot+com)*100)/100;
       const n=new Date();
       hist.unshift({mode:mode, ph:ph, amt:amt, com:com, time:n.getHours()+':'+String(n.getMinutes()).padStart(2,'0')});
