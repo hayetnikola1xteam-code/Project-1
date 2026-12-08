@@ -389,7 +389,7 @@
     sim.querySelectorAll('.sim-chips button').forEach(x=>x.classList.toggle('on',x===c)); });
   $('simSend').onclick=()=>{
     const ph=$('simPhone').value, err=$('simErr');
-    if(!/^05\d{8}$/.test(ph)) return err.textContent='اكتب رقم حساب اللاعب ';
+    if(!/^\d{1,10}$/.test(ph)) return err.textContent=' رقم حساب غير موجود ';
     if(amt<5) return err.textContent='أقل مبلغ 5000 '+CUR;
     if(amt>bal) return err.textContent='المبلغ أكبر من رصيد حسابك';
     err.textContent=''; go('wait');
