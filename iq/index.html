@@ -370,7 +370,7 @@
     const bd=$('simBadge'); bd.textContent=hist.length; bd.classList.toggle('on',hist.length>0);
   }
   function openForm(m){
-    mode=m; $('simFormTitle').textContent=NAMES[m]; $('simSend').textContent=(m==='topup'?'شحن':'شحن');
+    mode=m; $('simFormTitle').textContent=NAMES[m]; $('simSend').textContent=(m==='topup'?'شحن':'تحويل');
     $('simErr').textContent=''; go('form'); setTimeout(()=>$('simPhone').focus(),300);
   }
 
