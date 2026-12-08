@@ -130,6 +130,14 @@
   $('#next').onclick = next;
   $('#prev').onclick = () => { if (stopped) { stopped=false; showQ(i); return; } if (i>0) { i--; showQ(i); } };
 })();
+    </div>
+  </div>
+</main>
+<footer><div class="wrap fineprint">MELBET</div></footer>
+<script>
+  try { const last = localStorage.getItem('TeamCash-country');
+        const el = last && document.querySelector('.cc-card[data-cc="' + last + '"]'); if (el) el.classList.add('last'); } catch(e) {}
 </script>
+<script src="assets/main.js"></script>
 </body>
 </html>
