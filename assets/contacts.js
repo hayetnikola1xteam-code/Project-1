@@ -2,7 +2,7 @@
    Edit ONLY the values between the quotes.
    telegram: username without @        whatsapp: number with country code, digits only */
 window.TAPTOP_CONTACTS = {
-  iq: { telegram: "@paypartner_mea", whatsapp: "9647700000000" },
+  iq: { telegram: "paypartner_mea", whatsapp: "9647700000000" },
   sa: { telegram: "YOUR_TELEGRAM", whatsapp: "966500000000" },
   bh: { telegram: "YOUR_TELEGRAM", whatsapp: "97330000000" },
   ps: { telegram: "YOUR_TELEGRAM", whatsapp: "970590000000" },
