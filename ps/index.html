@@ -1,33 +1,106 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
+<style>
+/* ===== try-it phone ===== */
+.sim{transition:transform .5s ease;cursor:pointer}
+.sim.live{transform:rotate(0) scale(1.04);cursor:auto}
+.sim-screen{position:relative;background:linear-gradient(180deg,#0d0e11,#1a1708)!important;color:#f3eee6;font-family:'Cairo',sans-serif;overflow:hidden;transition:background .3s}
+.sim-bar{display:flex;justify-content:space-between;font-size:10px;padding:10px 18px 0;direction:ltr;color:#ddd}
+.sim-view{display:none;position:absolute;inset:28px 0 22px;padding:8px 12px;flex-direction:column}
+.sim-view.show{display:flex;animation:simIn .3s ease}
+@keyframes simIn{from{opacity:0;transform:scale(.96)}}
+.sim-note{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:7px;color:#8b8274}
+/* phone home screen (dark) */
+.sim-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;margin-top:22px}
+.sim-app{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:#eee;font-family:inherit}
+.sim-app i{font-style:normal;font-size:22px;width:42px;height:42px;border-radius:12px;background:#22252c;display:grid;place-items:center}
+.sim-app small{font-size:8px}
+.sim-app.main{cursor:pointer}
+.sim-app.main img{width:42px;height:42px;border-radius:12px;background:#fff07a;object-fit:contain;padding:3px;animation:simPulse 1.6s infinite}
+@keyframes simPulse{0%{box-shadow:0 0 0 0 rgba(255,212,0,.7)}70%{box-shadow:0 0 0 10px rgba(255,212,0,0)}100%{box-shadow:0 0 0 0 rgba(255,212,0,0)}}
+.sim-hint{margin-top:auto;margin-bottom:10px;text-align:center;font-size:11px;background:rgba(255,212,0,.15);border:1px solid rgba(255,212,0,.4);color:#fff07a;border-radius:12px;padding:6px}
+
+/* ===== the TeamCash app (light wallet look) ===== */
+.sim-screen.light{background:#f1f2f6!important;color:#1f2230}
+.sim-screen.light .sim-bar{color:#1f2230}
+.sim-screen.light .sim-note{color:#9a9eab}
+.sim-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sim-sq{position:relative;width:32px;height:32px;border-radius:10px;background:#fff;border:0;display:grid;place-items:center;font-size:15px;box-shadow:0 2px 8px rgba(30,35,60,.08);cursor:pointer}
+.sim-badge{position:absolute;top:-5px;left:-5px;min-width:15px;height:15px;border-radius:8px;background:#ef4444;color:#fff;font-style:normal;font-size:8px;font-weight:800;display:none;place-items:center;padding:0 3px}
+.sim-badge.on{display:grid}
+.sim-card{background:linear-gradient(135deg,#fcd96b,#f2b632 60%,#eaa51f);border-radius:16px;padding:10px 12px;color:#3a2a06;box-shadow:0 8px 18px rgba(234,165,31,.35)}
+.sim-card small{font-size:9px;opacity:.8}
+.sim-card b{display:block;font-size:21px;font-weight:900;line-height:1.3}
+.sim-prog{height:4px;border-radius:4px;background:rgba(58,42,6,.18);margin:6px 0;overflow:hidden;direction:ltr}
+.sim-prog i{display:block;height:100%;width:0;background:#2a1d05;border-radius:4px;transition:width .6s}
+.sim-card-foot{display:flex;justify-content:space-between;align-items:center;font-size:9px}
+.sim-pill{background:rgba(255,255,255,.45);border-radius:10px;padding:0 8px;font-weight:800}
+.sim-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.sim-tile{background:#fff;border:0;border-radius:14px;padding:10px 4px;font-family:inherit;font-weight:800;font-size:12px;color:#1f2230;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;box-shadow:0 2px 8px rgba(30,35,60,.07);transition:.15s}
+.sim-tile i{font-style:normal;font-size:18px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#fdf1cc;color:#b7860b}
+.sim-tile:active{transform:scale(.95)}
+.sim-sec{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.sim-sec b{font-size:13px}
+.sim-sec button{background:none;border:0;color:#b7860b;font-family:inherit;font-size:10px;cursor:pointer}
+.sim-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:5px;scrollbar-width:none}
+.sim-row{display:flex;align-items:center;gap:7px;background:#fff;border-radius:11px;padding:5px 8px;box-shadow:0 1px 5px rgba(30,35,60,.06)}
+.sim-ic{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:11px;flex-shrink:0}
+.sim-ic.topup{background:#dcf3e4;color:#1f7a3f}.sim-ic.transfer{background:#fdf1cc;color:#9a6b00}
+.sim-rt{flex:1;line-height:1.25}.sim-rt b{display:block;font-size:10px}.sim-rt small{font-size:9px;color:#8a8f9c}
+.sim-ra{text-align:left;line-height:1.25}.sim-ra b{display:block;font-size:10px}.sim-ra small{font-size:8px;color:#1f7a3f;font-weight:700}
+.sim-empty{text-align:center;color:#9a9eab;font-size:10px;margin-top:14px}
+/* form / history / result (light) */
+.sim-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:8px}
+.sim-back{width:28px;height:28px;border-radius:9px;background:#fff;border:0;color:#1f2230;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(30,35,60,.08)}
+.sim-head span{width:28px}
+.sim-lbl{font-size:9px;color:#6b7080;margin:2px 0}
+.sim-in{width:100%;background:#fff;border:1px solid #e3e5ec;border-radius:11px;color:#1f2230;padding:7px 10px;font-size:13px;font-family:inherit;outline:none;margin-bottom:6px;text-align:center}
+.sim-in:focus{border-color:#f2b632;box-shadow:0 0 0 3px rgba(242,182,50,.2)}
+.sim-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-bottom:6px}
+.sim-chips button{background:#fff;border:1px solid #e3e5ec;color:#1f2230;border-radius:10px;padding:4px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.sim-chips button.on{background:#fdf1cc;border-color:#f2b632;color:#7a5600}
+.sim-err{color:#dc2626;font-size:9px;min-height:13px;text-align:center}
+.sim-go{margin-top:auto;width:100%;border:0;border-radius:12px;padding:9px;font-family:inherit;font-weight:800;font-size:14px;color:#3a2a06;cursor:pointer;
+  background:linear-gradient(135deg,#fcd96b,#f2b632);box-shadow:0 6px 14px rgba(234,165,31,.35)}
+.sim-go:active{transform:translateY(2px)}
+.sim-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.sim-center p{font-size:11px;color:#4b5060;line-height:1.7}.sim-center h4{font-size:15px;color:#1f2230}
+.sim-spin{width:40px;height:40px;border-radius:50%;border:4px solid #e3e5ec;border-top-color:#f2b632;animation:simRot .8s linear infinite}
+@keyframes simRot{to{transform:rotate(360deg)}}
+.sim-ok{width:56px;height:56px;border-radius:50%;background:#dcf3e4;color:#1f7a3f;display:grid;place-items:center;font-size:28px;font-weight:900;animation:simIn .4s}
+.sim-com{background:#dcf3e4;color:#1f7a3f;border-radius:20px;padding:2px 12px;font-size:11px;font-weight:700}
+.sim-center .sim-go{margin-top:8px}
+.sim-link-btn{background:none;border:0;color:#6b7080;font-family:inherit;font-size:11px;cursor:pointer;text-decoration:underline}
+.sim-link{font-size:10px;color:#b7860b;text-decoration:underline}
+</style>
+  <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TeamCash — انضم إلى فريق المبيعات</title>
-<link rel="icon" type="image/png" href="../assets/blink-logo.png">
+<link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body data-country="ps">
+<body data-country="iq">
 
 <nav>
   <div class="wrap">
-    <a href="./" class="logo"><img src="../assets/blink-logo.png" alt="">TeamCash</span></a>
+    <a href="./" class="logo"><img src="../assets/logo.png" alt="">TeamCash</span></a>
     <div class="links"><a href="#about">عن الفرصة</a><a href="#benefits">المزايا</a><a href="#income">العمولات</a><a href="#how">كيف تبدأ</a></div>
-    <a href="../" class="country-pill" title="تغيير البلد"><img src="https://flagcdn.com/w160/ps.png" alt="">فلسطين▾</a>
+    <a href="../" class="country-pill" title="تغيير البلد"><img src="https://flagcdn.com/w160/iq.png" alt="">العراق ▾</a>
     <a href="apply.html" class="btn">أريد أن أصبح وكيلًا</a>
   </div>
 </nav>
 
 <!-- HERO -->
-<header class="hero">
+<header id="hero" class="hero">
   <div class="coins" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-     <div class="eyebrow">TeamCash • انضم إلى فريق المبيعات</div>
-      <h1>نبحث عن وكلاء<br><span class="grad">يصنعون<br>نجاحهم.</span></h1>
-      <p class="lead">انضم إلى فريق TeamCash. انضم إلينا وابدأ رحلتك في المبيعات — كلما زادت مبيعاتك، زادت عمولاتك.</p>
+     <div class="eyebrow">TeamCash • انضم إلى فريق الوكلاء</div>
+      <h1>نبحث عن وكلاء<br><span class="grad">في<br>العراق</span></h1>
+      <p class="lead">قدم الآن و انضم الى فريق MELBET.</p>
       <div class="cta-box">
         <a href="apply.html" class="btn">أريد أن أصبح وكيلًا</a>
         <div class="cta-note"><span class="ico">👥</span><span>الأماكن محدودة — قدّم طلبك<br>الآن وابدأ العمل معنا</span></div>
@@ -35,7 +108,82 @@
     </div>
     <div class="visual">
       <div class="orbit o1"></div><div class="orbit o2"></div>
-      <div class="phone"><div class="screen" style="background-image:url(../assets/screen-ps.png)"></div></div>
+     <!-- ===== TRY-IT PHONE (demo only: nothing is sent anywhere) ===== -->
+      <div class="phone sim" id="sim">
+        <div class="screen sim-screen">
+          <div class="sim-bar"><span id="simClock">9:41</span><span>📶 🔋</span></div>
+
+          <!-- 1) phone home screen -->
+          <div class="sim-view show" data-v="home">
+            <div class="sim-apps">
+              <button class="sim-app main" id="simOpen"><img src="../assets/logo.png" alt=""><small>TeamCash</small></button>
+              <a class="sim-app" href="https://www.melbet.com" target="_blank" rel="noopener"><img src="../assets/Melbet.png" alt="" style="width:45px;height:45px;border-radius:25px;object-fit:cover"><small>Melbet</small></a>
+              <a class="sim-app"><img src="../assets/Asiacell.png" alt="" style="width:45px;height:45px;border-radius:25px;object-fit:cover"><small>Asiacell</small></a>
+              <a class="sim-app"><img src="../assets/Reddy.png" alt="" style="width:45px;height:45px;border-radius:25px;object-fit:cover"><small>Asiacell</small></a>
+              <div class="sim-app"><i>🗓️</i><small>التقويم</small></div>
+              <div class="sim-app"><i>📷</i><small>الكاميرا</small></div>
+              <div class="sim-app"><i>🎵</i><small>الموسيقى</small></div>
+              <div class="sim-app"><i>⚙️</i><small>الإعدادات</small></div>
+            </div>
+            <div class="sim-hint">👆 اضغط على تطبيق TeamCash للتجربة</div>
+          </div>
+
+          <!-- 2) app home: balance card, two buttons, history -->
+          <div class="sim-view" data-v="app">
+            <div class="sim-top">
+              <button class="sim-sq" data-go="home" title="خروج">👤</button>
+              <span class="sim-sq">🔔<em class="sim-badge" id="simBadge"></em></span>
+            </div>
+            <div class="sim-card">
+              <small>رصيد حسابك (تجريبي)</small>
+              <b><span id="simBal">1,000</span> د.ع</b>
+              <div class="sim-prog"><i id="simProg"></i></div>
+              <div class="sim-card-foot"><span>متاح لسحب</span><span class="sim-pill">+<span id="simComTot">2500</span> د.ع</span></div>
+            </div>
+            <div class="sim-two">
+              <button class="sim-tile" data-mode="deposit"><i>💳</i>شحن</button>
+              <button class="sim-tile" data-mode="withdraw"><i>💸</i>سحب</button>
+            </div>
+            <div class="sim-sec"><b>السجل</b><button id="simAll">عرض الكل</button></div>
+            <div class="sim-list" id="simRecent"></div>
+          </div>
+
+          <!-- 3) form: phone number, then amount -->
+          <div class="sim-view" data-v="form">
+            <div class="sim-head"><button class="sim-back" data-go="app">→</button><b id="simFormTitle">شحن رصيد</b><span></span></div>
+            <label class="sim-lbl">رقم حساب الاعب</label>
+            <input class="sim-in" id="simPhone" inputmode="numeric" maxlength="10" placeholder="XXXXXXXXXX" dir="ltr">
+            <label class="sim-lbl">المبلغ</label>
+            <div class="sim-chips"><button data-a="5000">5000</button><button data-a="20000">20000</button><button data-a="50000">50000</button><button data-a="100000">100000</button></div>
+            <input class="sim-in" id="simAmt" inputmode="numeric" placeholder="أو اكتب المبلغ" dir="ltr">
+            <div class="sim-err" id="simErr"></div>
+            <button class="sim-go" id="simSend">شحن</button>
+          </div>
+
+          <!-- 4) full history -->
+          <div class="sim-view" data-v="hist">
+            <div class="sim-head"><button class="sim-back" data-go="app">→</button><b>السجل</b><span></span></div>
+            <div class="sim-list" id="simList"></div>
+          </div>
+
+          <!-- 5) sending -->
+          <div class="sim-view" data-v="wait"><div class="sim-center"><div class="sim-spin"></div><p>جارٍ تنفيذ العملية…</p></div></div>
+
+          <!-- 6) done -->
+          <div class="sim-view" data-v="done">
+            <div class="sim-center">
+              <div class="sim-ok">✓</div>
+              <h4 id="simDoneTitle">تمت العملية بنجاح</h4>
+              <p><b id="simDoneAmt"></b> د.ع<br>إلى <span id="simDoneTo" dir="ltr"></span></p>
+              <div class="sim-com">عمولتك +<span id="simCom"></span> د.ع</div>
+              <button class="sim-go" id="simAgain">عملية جديدة</button>
+              <button class="sim-link-btn" data-go="app">الرئيسية</button>
+              <a class="sim-link" href="apply.html">أعجبتك؟ كن وكيلًا ←</a>
+            </div>
+          </div>
+          <div class="sim-note">تجربة فقط — لا يتم تحويل أي رصيد حقيقي</div>
+        </div>
+      </div>
       <div class="tagline">YOUR AMBITION. YOUR NEXT CHAPTER.</div>
     </div>
   </div>
@@ -45,13 +193,13 @@
 <section id="about">
   <div class="wrap">
     <div class="about reveal">
-      <div class="eyebrow">من هو شريك TeamCash؟</div>
-      <h2 class="h2">أنت تساعد العملاء على الاشتراك في تطبيق TeamCash التعليمي</h2>
-      <p class="sub">تقوم بذلك من خلال تطبيق الشركاء. تحصل على عمولة من كل اشتراك تبيعه، ويتم دفع الأرباح مرة واحدة شهريًا إلى رصيد حسابك.</p>
+      <div class="eyebrow">من هو وكيل TeamCash؟</div>
+      <h2 class="h2">انت تشحن و تسحب للاعبين في تطبيق Melbet </h2>
+      <p class="sub">تقوم بذلك من خلال تطبيق تيم كاش. تحصل على عمولة من كل لاعب يودع من يمك، ويتم دفع الأرباح مرة واحدة شهريًا إلى رصيد حسابك.</p>
       <div class="stage">
         <div class="float-card fc1"><span class="pill">عمولتك + 5.00$</span><b>$100.00</b><h4>عملية بيع مكتملة</h4><small>تمت بنجاح</small></div>
         <div class="float-card fc2"><span class="pill">عمولتك + 10.80$</span><b>$540.00</b><h4>عملية بيع مكتملة</h4><small>تمت بنجاح</small></div>
-        <div class="mini-phone" style="background-image:url(../assets/screen-ps.png)"></div>
+        <div class="mini-phone" style="background-image:url(../assets/screen-iq.png)"></div>
       </div>
     </div>
   </div>
@@ -94,7 +242,7 @@
   <div class="wrap">
     <div class="eyebrow reveal">جدول الدخل</div>
     <h2 class="h2 reveal">كم يمكنك أن تكسب؟</h2>
-    <p class="reveal muted" style="font-size:18px;max-width:720px">في هذا المثال، مجموع المبيعات التي تُحسب عليها العمولة هو <b style="color:#fff">15,000$</b>، موزّعة على ثلاث باقات اشتراك.</p>
+    <p class="reveal muted" style="font-size:18px;max-width:720px">في هذا المثال، مجموع المبيعات التي تُحسب عليها العمولة هو <b style="color:#fff">5,000$</b>، موزّعة على ثلاث مراحل.</p>
     <div class="income">
       <div class="table-card reveal">
         <table>
@@ -102,14 +250,14 @@
           <tr><td>ايداع</td><td>$5,000</td><td>5%</td><td class="money">$250</td></tr>
           <tr><td>سحب</td><td>$5,000</td><td>2%</td><td class="money">$100</td></tr>
           <tr><td>بروموكود</td><td>$5,000</td><td>25%</td><td class="money">$1,250</td></tr>
-          <tr class="sum"><td>الإجمالي الشهري</td><td>$15,000</td><td>—</td><td>$1,600</td></tr>
+          <tr class="sum"><td>الإجمالي الشهري</td><td>—</td><td>—</td><td>$1,600</td></tr>
         </table>
         <div class="total-big"><div><small>إجمالي الدخل في هذا المثال</small><b>$1,600</b></div><span>شهريًا</span></div>
       </div>
       <div class="chat reveal">
         <div class="who"><div class="avatar">👨🏻</div><div><b>مشرف TeamCash</b><small>يكتب •••</small></div></div>
         <div class="bubble">يعتمد دخلك بشكل مباشر على حجم المبيعات، ولا توجد قيمة دخل ثابتة شهريًا.</div>
-        <div class="bubble">عند احتساب العمولة على <em>15,000$</em> وفق التوزيع الموضّح في الجدول، يكون دخلك <em>1,600$</em>.</div>
+        <div class="bubble">عند احتساب العمولة على <em>5,000$</em> وفق التوزيع الموضّح في الجدول، يكون دخلك <em>1,600$</em>.</div>
         <a href="apply.html" class="btn block">أريد أن أصبح وكيلًا ↖</a>
       </div>
     </div>
@@ -122,13 +270,13 @@
     <div class="center"><div class="eyebrow reveal">مثال توضيحي</div><h2 class="h2 reveal">كيف تكسب المال؟</h2></div>
     <div class="days">
       <div class="day reveal"><div class="panel"><span class="badge">الأيام 3–7</span>
-        <div><div class="pillx"><b>$500</b><span>+ $25</span></div><div class="pillx f1"><b>$100</b><span>+ $5</span></div><div class="pillx f2"><b>$300</b><span>+ $15</span></div></div></div>
-        <h3>تابع مبيعات الأسبوع</h3><p>وصلت طلبات اشتراك جديدة. في نهاية الأسبوع الأول تكون قد بنيت قاعدة عملاء صغيرة وحصلت على أول عمولاتك.</p></div>
+        <div><div class="pillx"><b>500000</b><span>+ 25000</span></div><div class="pillx f1"><b>100000</b><span>+ 5000</span></div><div class="pillx f2"><b>30000</b><span>+ 1500</span></div></div></div>
+        <h3>اشحن للاعبين يومياً</h3><p>وصلت قيمة شحنك يوميا 1,000,000 يعني انت تربح 1500$ شهريا عمولة ايداع فقط.</p></div>
       <div class="day reveal"><div class="panel"><span class="badge">اليوم 2</span>
-        <div class="center"><div class="pillx"><b>$300</b><span>تمّ البيع</span></div><div class="plus">+ $15</div></div></div>
-        <h3>أول عملية بيع</h3><p>اشترك أول عميل لك بالباقة السنوية بقيمة 300 دولار. حصلت على 5٪ أي 15 دولارًا.</p></div>
-      <div class="day reveal"><div class="panel"><span class="badge">اليوم 1</span><div class="ready"><i>✓</i>جاهز للبيع</div></div>
-        <h3>البداية</h3><p>قدّمت طلبًا. تواصل معك المشرف. تلقيت التعليمات وتعرّفت على التطبيق وقمت بتفعيل الحساب.</p></div>
+        <div class="center"><div class="pillx"><b>500000</b><span>تمّ البيع</span></div><div class="plus">+ 10000</div></div></div>
+        <h3>أول عملية سحب</h3><p>تزيد ثقة الاعبين بك و تكسب زبون دائم.</p></div>
+      <div class="day reveal"><div class="panel"><span class="badge">اليوم 1</span><div class="ready"><i>✓</i>جاهز للعمل</div></div>
+        <h3>البداية</h3><p>قدّمت طلبًا. تواصل معك المدير. تلقيت التعليمات وتعرّفت على التطبيق وقمت بتفعيل الحساب.</p></div>
     </div>
     <a href="apply.html" class="btn block reveal" style="font-size:18px">أريد أن أصبح وكيلًا ↖</a>
   </div>
@@ -145,7 +293,7 @@
         <div class="stage-card"><span class="tag">بعد سنة واحدة</span><p>تقود فريقًا من الوكلاء وتحصل على عمولة من مبيعاتهم أيضًا.</p><ul><li>🕓 عدد ساعات العمل: مرن</li><li>↗ الدخل: مثال توضيحي</li></ul></div>
       </div>
       <div class="side">يتم التحكم في جميع المبيعات والأرباح من خلال تطبيق مريح على الهاتف الذكي<br>⤵
-       <div class="hand-phone" style="background-image:url(../assets/screen-ps.png)"></div>
+       <div class="hand-phone" style="background-image:url(../assets/screen-iq.png)"></div>
       </div>
     </div>
   </div>
@@ -155,13 +303,12 @@
 <!-- TESTIMONIALS -->
 <section style="-top:20px">
   <div class="wrap center">
-    <div class="eyebrow reveal">آراء المستخدمين</div>
-    <h2 class="h2 reveal">ماذا يقول شركاؤنا عن TeamCash؟</h2>
-    <small class="muted">شخصيات وآراء خيالية لأغراض المشروع الجامعي</small>
+    <div class="eyebrow reveal">آراء الوكلاء</div>
+    <h2 class="h2 reveal">ماذا يقول وكلاءنا عن TeamCash؟</h2>
     <div class="grid4" style="text-align:right">
-      <div class="t-card reveal"><div class="who"><div class="avatar">👨🏽</div><div><h4>سامر</h4><small>مع TeamCash منذ ٨ أشهر</small></div></div><p>ما كنت متوقع البيع يكون بهالسهولة. التطبيق واضح وكل اشتراك يدخلي عمولة مباشرة.</p></div>
-      <div class="t-card reveal"><div class="who"><div class="avatar">👩🏻</div><div><h4>ليلى</h4><small>مع TeamCash منذ سنة</small></div></div><p>العمل مع TeamCash أعطاني دخل إضافي وأنا أدرس، والنظام منظم وسهل.</p></div>
-      <div class="t-card reveal"><div class="who"><div class="avatar">🧔🏻</div><div><h4>كريم</h4><small>مع TeamCash منذ سنتين</small></div></div><p>بفضل نظام الفرق قدرت أبني فريق صغير، والعمولات واضحة وتصل كل شهر.</p></div>
+      <div class="t-card reveal"><div class="who"><div class="avatar">👨🏽</div><div><h4>علاوي</h4><small>مع TeamCash منذ ٨ أشهر</small></div></div><p>ما كنت متوقع البيع يكون بهالسهولة. التطبيق واضح وكل اشتراك يدخلي عمولة مباشرة.</p></div>
+      <div class="t-card reveal"><div class="who"><div class="avatar">👩🏻</div><div><h4>حنان</h4><small>مع TeamCash منذ سنة</small></div></div><p>بلشت بلاعب واحد و من بعدها بنيت ثقة مع لاعبين، والنظام منظم وسهل.</p></div>
+      <div class="t-card reveal"><div class="who"><div class="avatar">🧔🏻</div><div><h4>حسن</h4><small>مع TeamCash منذ سنتين</small></div></div><p>بفضل نظام الفرق قدرت أبني فريق صغير، والعمولات واضحة وتصل كل شهر.</p></div>
     </div>
   </div>
 </section>
@@ -170,10 +317,10 @@
 <section class="final">
   <div class="wrap">
     <div>
-      <div class="eyebrow">هل أنت مستعد؟</div>
-      <h2>ابدأ اليوم<br>كوكيل TeamCash<br>في العراق</h2>
-      <a href="apply.html" class="btn" style="font-size:18px">ابدأ الآن</a>
-      <small>أجب عن ثلاثة أسئلة سريعة ثم تواصل معنا مباشرة.</small>
+      <div class="eyebrow"> ↑ هل تريد تجربة التطبيق؟</div>
+      <h2>جرب تطبيق<br> TeamCash<br>في رأس صفحة من فوق</h2>
+      <a href="#hero" class="btn" style="font-size:18px">جرب الان</a>
+      <small>أجب عن ثلاثة أسئلة سريعة ثم تواصل معنا مباشرة. او يمكنك ضغط على تلجرام مباشرة.</small>
     </div>
     <div class="big-emoji">📲</div>
   </div>
@@ -181,18 +328,81 @@
 
 <footer>
   <div class="wrap">
-    <div class="top"><a href="./" class="logo"><img src="../assets/blink-logo.png" alt="">TeamCash</span></a><a href="../" class="country-pill"><img src="https://flagcdn.com/w160/ps.png" alt="">تغيير البلد</a></div>
+    <div class="top"><a href="./" class="logo"><img src="../assets/logo.png" alt="">TeamCash</span></a><a href="../" class="country-pill"><img src="https://flagcdn.com/w160/iq.png" alt="">تغيير البلد</a></div>
     <div class="cols">
       <div><h4>TeamCash</h4><a href="#about">عن الفرصة</a><a href="#benefits">المزايا</a></div>
       <div><h4>كيف تبدأ</h4><a href="#income">جدول الدخل</a><a href="apply.html">التقديم</a></div>
-      <div><h4>ملاحظة</h4><p>TeamCash مشروع توضيحي. جميع الأرقام والأسماء والآراء في هذه الصفحة أمثلة.</p></div>
     </div>
-    <p class="fineprint">© 2026 TeamCash</p>
+    <p class="fineprint">© 2026 MELBET</p>
   </div>
 </footer>
 
 <a class="float-tg" data-tg aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M9.8 15.6l-.4 5.3c.6 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .6 1.7.3 2-.9l3.6-16.9c.3-1.5-.6-2.1-1.6-1.7L1.2 10.4c-1.4.6-1.4 1.4-.2 1.8l5.4 1.7L18.9 6c.6-.4 1.1-.2.7.2"/></svg></a>
 <script src="../assets/contacts.js"></script>
 <script src="../assets/main.js"></script>
+<script>
+/* ===== try-it phone: demo only, nothing is sent anywhere ===== */
+(function(){
+  const sim=document.getElementById('sim'); if(!sim) return;
+  const scr=sim.querySelector('.sim-screen');
+  const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
+  const CUR='د.ع', GOAL=30;          // currency, daily commission goal (for the bar)
+  let bal=1000, amt=0, mode='topup', hist=[], comTot=0;
+  const NAMES={topup:'شحن رصيد', transfer:'تحويل'};
+
+  function go(v){
+    sim.querySelectorAll('.sim-view').forEach(x=>x.classList.toggle('show',x.dataset.v===v));
+    scr.classList.toggle('light', v!=='home');
+  }
+  function row(h){
+    return '<div class="sim-row"><span class="sim-ic '+h.mode+'">'+(h.mode==='topup'?'✓':'⇄')+'</span>'+
+      '<div class="sim-rt"><b>'+NAMES[h.mode]+'</b><small dir="ltr">'+h.ph+'</small></div>'+
+      '<div class="sim-ra"><b>'+fmt(h.amt)+' '+CUR+'</b><small>+'+fmt(h.com)+' · '+h.time+'</small></div></div>';
+  }
+  function render(){
+    const empty='<p class="sim-empty">لا توجد عمليات بعد</p>';
+    $('simRecent').innerHTML = hist.length ? hist.slice(0,3).map(row).join('') : empty;
+    $('simList').innerHTML   = hist.length ? hist.map(row).join('') : empty;
+    $('simBal').textContent=fmt(bal); $('simComTot').textContent=fmt(comTot);
+    $('simProg').style.width=Math.min(100, comTot/GOAL*100)+'%';
+    const bd=$('simBadge'); bd.textContent=hist.length; bd.classList.toggle('on',hist.length>0);
+  }
+  function openForm(m){
+    mode=m; $('simFormTitle').textContent=NAMES[m]; $('simSend').textContent=(m==='topup'?'شحن':'تحويل');
+    $('simErr').textContent=''; go('form'); setTimeout(()=>$('simPhone').focus(),300);
+  }
+
+  const t=new Date(); $('simClock').textContent=t.getHours()+':'+String(t.getMinutes()).padStart(2,'0');
+  render();
+  sim.addEventListener('click',()=>sim.classList.add('live'));
+  $('simOpen').onclick=()=>{ sim.classList.add('live'); go('app'); };
+  sim.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+  sim.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>openForm(b.dataset.mode));
+  $('simAll').onclick=()=>go('hist');
+  $('simAgain').onclick=()=>openForm(mode);
+  $('simPhone').oninput=e=>{ $('simErr').textContent=''; e.target.value=e.target.value.replace(/\D/g,'').slice(0,10); };
+  $('simAmt').oninput=e=>{ e.target.value=e.target.value.replace(/\D/g,''); amt=+e.target.value||0;
+    sim.querySelectorAll('.sim-chips button').forEach(c=>c.classList.toggle('on',+c.dataset.a===amt)); };
+  sim.querySelectorAll('.sim-chips button').forEach(c=>c.onclick=()=>{ amt=+c.dataset.a; $('simAmt').value=amt;
+    sim.querySelectorAll('.sim-chips button').forEach(x=>x.classList.toggle('on',x===c)); });
+  $('simSend').onclick=()=>{
+    const ph=$('simPhone').value, err=$('simErr');
+    if(!/^\d{1,10}$/.test(ph)) return err.textContent=' رقم حساب غير موجود ';
+    if(amt<5) return err.textContent='أقل مبلغ 5000 '+CUR;
+    if(amt>bal) return err.textContent='المبلغ أكبر من رصيد حسابك';
+    err.textContent=''; go('wait');
+    setTimeout(()=>{
+      const com=Math.round(amt*5)/100;            // ← your commission: 3% of the amount
+      bal=bal-amt+com; comTot=Math.round((comTot+com)*100)/100;
+      const n=new Date();
+      hist.unshift({mode:mode, ph:ph, amt:amt, com:com, time:n.getHours()+':'+String(n.getMinutes()).padStart(2,'0')});
+      $('simDoneTitle').textContent=(mode==='topup'?'تم الشحن بنجاح':'تم التحويل بنجاح');
+      $('simDoneAmt').textContent=fmt(amt); $('simDoneTo').textContent=ph; $('simCom').textContent=fmt(com);
+      $('simPhone').value=''; $('simAmt').value=''; amt=0; sim.querySelectorAll('.sim-chips button').forEach(x=>x.classList.remove('on'));
+      render(); go('done');
+    },1400);
+  };
+})();
+</script>
 </body>
 </html>
