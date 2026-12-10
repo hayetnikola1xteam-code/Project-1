@@ -393,7 +393,7 @@
     err.textContent=''; go('wait');
     setTimeout(()=>{
       const com=Math.round(amt*5)/100;            // ← your commission: 3% of the amount
-      bal=bal-amt+com; comTot=Math.round((comTot+com)*100)/100;
+      bal=bal-amt+com; comTot=comTot+amt;
       const n=new Date();
       hist.unshift({mode:mode, ph:ph, amt:amt, com:com, time:n.getHours()+':'+String(n.getMinutes()).padStart(2,'0')});
       $('simDoneTitle').textContent=(mode==='topup'?'تم الشحن بنجاح':'تم التحويل بنجاح');
