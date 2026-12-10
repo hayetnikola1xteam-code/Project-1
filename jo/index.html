@@ -82,13 +82,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body data-country="iq">
+<body data-country="jo">
 
 <nav>
   <div class="wrap">
     <a href="./" class="logo"><img src="../assets/logo.png" alt="">TeamCash</span></a>
     <div class="links"><a href="#about">عن الفرصة</a><a href="#benefits">المزايا</a><a href="#income">العمولات</a><a href="#how">كيف تبدأ</a></div>
-    <a href="../" class="country-pill" title="تغيير البلد"><img src="https://flagcdn.com/w160/iq.png" alt="">العراق ▾</a>
+    <a href="../" class="country-pill" title="تغيير البلد"><img src="https://flagcdn.com/w160/jo.png" alt="">الاردن▾</a>
     <a href="apply.html" class="btn">أريد أن أصبح وكيلًا</a>
   </div>
 </nav>
@@ -136,9 +136,9 @@
             </div>
             <div class="sim-card">
               <small>رصيد حسابك (تجريبي)</small>
-              <b><span id="simBal">1,000</span> د.ع</b>
+              <b><span id="simBal">1,000</span> د.أ</b>
               <div class="sim-prog"><i id="simProg"></i></div>
-              <div class="sim-card-foot"><span>متاح لسحب</span><span class="sim-pill">+<span id="simComTot">2500</span> د.ع</span></div>
+              <div class="sim-card-foot"><span>متاح لسحب</span><span class="sim-pill">+<span id="simComTot">2500</span> د.أ</span></div>
             </div>
             <div class="sim-two">
               <button class="sim-tile" data-mode="deposit"><i>💳</i>شحن</button>
@@ -174,8 +174,8 @@
             <div class="sim-center">
               <div class="sim-ok">✓</div>
               <h4 id="simDoneTitle">تمت العملية بنجاح</h4>
-              <p><b id="simDoneAmt"></b> د.ع<br>إلى <span id="simDoneTo" dir="ltr"></span></p>
-              <div class="sim-com">عمولتك +<span id="simCom"></span> د.ع</div>
+              <p><b id="simDoneAmt"></b> د.أ<br>إلى <span id="simDoneTo" dir="ltr"></span></p>
+              <div class="sim-com">عمولتك +<span id="simCom"></span> د.أ</div>
               <button class="sim-go" id="simAgain">عملية جديدة</button>
               <button class="sim-link-btn" data-go="app">الرئيسية</button>
               <a class="sim-link" href="apply.html">أعجبتك؟ كن وكيلًا ←</a>
@@ -199,7 +199,7 @@
       <div class="stage">
         <div class="float-card fc1"><span class="pill">عمولتك + 5.00$</span><b>$100.00</b><h4>عملية بيع مكتملة</h4><small>تمت بنجاح</small></div>
         <div class="float-card fc2"><span class="pill">عمولتك + 10.80$</span><b>$540.00</b><h4>عملية بيع مكتملة</h4><small>تمت بنجاح</small></div>
-        <div class="mini-phone" style="background-image:url(../assets/screen-iq.png)"></div>
+        <div class="mini-phone" style="background-image:url(../assets/screen-jo.png)"></div>
       </div>
     </div>
   </div>
@@ -293,7 +293,7 @@
         <div class="stage-card"><span class="tag">بعد سنة واحدة</span><p>تقود فريقًا من الوكلاء وتحصل على عمولة من مبيعاتهم أيضًا.</p><ul><li>🕓 عدد ساعات العمل: مرن</li><li>↗ الدخل: مثال توضيحي</li></ul></div>
       </div>
       <div class="side">يتم التحكم في جميع المبيعات والأرباح من خلال تطبيق مريح على الهاتف الذكي<br>⤵
-       <div class="hand-phone" style="background-image:url(../assets/screen-iq.png)"></div>
+       <div class="hand-phone" style="background-image:url(../assets/screen-jo.png)"></div>
       </div>
     </div>
   </div>
@@ -328,7 +328,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="top"><a href="./" class="logo"><img src="../assets/logo.png" alt="">TeamCash</span></a><a href="../" class="country-pill"><img src="https://flagcdn.com/w160/iq.png" alt="">تغيير البلد</a></div>
+    <div class="top"><a href="./" class="logo"><img src="../assets/logo.png" alt="">TeamCash</span></a><a href="../" class="country-pill"><img src="https://flagcdn.com/w160/jo.png" alt="">تغيير البلد</a></div>
     <div class="cols">
       <div><h4>TeamCash</h4><a href="#about">عن الفرصة</a><a href="#benefits">المزايا</a></div>
       <div><h4>كيف تبدأ</h4><a href="#income">جدول الدخل</a><a href="apply.html">التقديم</a></div>
@@ -346,7 +346,7 @@
   const sim=document.getElementById('sim'); if(!sim) return;
   const scr=sim.querySelector('.sim-screen');
   const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
-  const CUR='د.ع', GOAL=30;          // currency, daily commission goal (for the bar)
+  const CUR='د.أ', GOAL=30;          // currency, daily commission goal (for the bar)
   let bal=1000, amt=0, mode='topup', hist=[], comTot=0;
   const NAMES={topup:'شحن رصيد', transfer:'تحويل'};
 
