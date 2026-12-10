@@ -136,9 +136,9 @@
             </div>
             <div class="sim-card">
               <small>رصيد حسابك (تجريبي)</small>
-              <b><span id="simBal">9,000</span> ر.س</b>
+              <b><span id="simBal">5,000</span> ر.س</b>
               <div class="sim-prog"><i id="simProg"></i></div>
-              <div class="sim-card-foot"><span>متاح لسحب</span><span class="sim-pill">+<span id="simComTot">2500</span> ر.س</span></div>
+              <div class="sim-card-foot"><span>متاح لسحب</span><span class="sim-pill">+<span id="simComTot">2,500</span> ر.س</span></div>
             </div>
             <div class="sim-two">
               <button class="sim-tile" data-mode="deposit"><i>💳</i>شحن</button>
@@ -347,7 +347,7 @@
   const scr=sim.querySelector('.sim-screen');
   const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
   const CUR='ر.س', GOAL=30;          // currency, daily commission goal (for the bar)
-  let bal=1000, amt=0, mode='topup', hist=[], comTot=0;
+  let bal=5000, amt=0, mode='topup', hist=[], comTot=2500;
   const NAMES={topup:'شحن رصيد', transfer:'تحويل'};
 
   function go(v){
