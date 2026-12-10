@@ -45,7 +45,7 @@
 .sim-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:5px;scrollbar-width:none}
 .sim-row{display:flex;align-items:center;gap:7px;background:#fff;border-radius:11px;padding:5px 8px;box-shadow:0 1px 5px rgba(30,35,60,.06)}
 .sim-ic{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:11px;flex-shrink:0}
-.sim-ic.topup{background:#dcf3e4;color:#1f7a3f}.sim-ic.transfer{background:#fdf1cc;color:#9a6b00}
+.sim-ic.deposit{background:#dcf3e4;color:#1f7a3f}.sim-ic.transfer{background:#fdf1cc;color:#9a6b00}
 .sim-rt{flex:1;line-height:1.25}.sim-rt b{display:block;font-size:10px}.sim-rt small{font-size:9px;color:#8a8f9c}
 .sim-ra{text-align:left;line-height:1.25}.sim-ra b{display:block;font-size:10px}.sim-ra small{font-size:8px;color:#1f7a3f;font-weight:700}
 .sim-empty{text-align:center;color:#9a9eab;font-size:10px;margin-top:14px}
@@ -347,15 +347,15 @@
   const scr=sim.querySelector('.sim-screen');
   const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
   const CUR='ر.س', GOAL=30;          // currency, daily commission goal (for the bar)
-  let bal=5000, amt=0, mode='topup', hist=[], comTot=0;
-  const NAMES={topup:'شحن رصيد', transfer:'تحويل', withdraw:'سحب'};
+  let bal=5000, amt=0, mode='deposit', hist=[], comTot=0;
+  const NAMES={deposit:'شحن رصيد', transfer:'تحويل', withdraw:'سحب'};
 
   function go(v){
     sim.querySelectorAll('.sim-view').forEach(x=>x.classList.toggle('show',x.dataset.v===v));
     scr.classList.toggle('light', v!=='home');
   }
   function row(h){
-    return '<div class="sim-row"><span class="sim-ic '+h.mode+'">'+(h.mode==='topup'?'✓':'⇄')+'</span>'+
+    return '<div class="sim-row"><span class="sim-ic '+h.mode+'">'+(h.mode==='deposit'?'✓':'⇄')+'</span>'+
       '<div class="sim-rt"><b>'+NAMES[h.mode]+'</b><small dir="ltr">'+h.ph+'</small></div>'+
       '<div class="sim-ra"><b>'+fmt(h.amt)+' '+CUR+'</b><small>+'+fmt(h.com)+' · '+h.time+'</small></div></div>';
   }
@@ -368,7 +368,7 @@
     const bd=$('simBadge'); bd.textContent=hist.length; bd.classList.toggle('on',hist.length>0);
   }
   function openForm(m){
-    mode=m; $('simFormTitle').textContent=NAMES[m]; $('simSend').textContent=(m==='withdraw'?'سحب':m==='topup'?'شحن':'تحويل');
+    mode=m; $('simFormTitle').textContent=NAMES[m]; $('simSend').textContent=(m==='withdraw'?'سحب':m==='deposit'?'شحن':'تحويل');
     $('simErr').textContent=''; go('form'); setTimeout(()=>$('simPhone').focus(),300);
   }
 
@@ -397,7 +397,7 @@
       else { bal=bal-amt+com; comTot=comTot+amt; }
       const n=new Date();
       hist.unshift({mode:mode, ph:ph, amt:amt, com:com, time:n.getHours()+':'+String(n.getMinutes()).padStart(2,'0')});
-     $('simDoneTitle').textContent=(mode==='withdraw'?'تم السحب بنجاح':mode==='topup'?'تم الشحن بنجاح':'تم التحويل بنجاح');
+     $('simDoneTitle').textContent=(mode==='withdraw'?'تم السحب بنجاح':mode==='deposit'?'تم الشحن بنجاح':'تم التحويل بنجاح');
       $('simDoneAmt').textContent=fmt(amt); $('simDoneTo').textContent=ph; $('simCom').textContent=fmt(com);
       $('simPhone').value=''; $('simAmt').value=''; amt=0; sim.querySelectorAll('.sim-chips button').forEach(x=>x.classList.remove('on'));
       render(); go('done');
