@@ -99,7 +99,7 @@
   <div class="wrap">
     <div>
      <div class="eyebrow">TeamCash • انضم إلى فريق الوكلاء</div>
-      <h1>نبحث عن وكلاء<br><span class="grad">في<br>العراق</span></h1>
+      <h1>نبحث عن وكلاء<br><span class="grad">في<br>اليمن</span></h1>
       <p class="lead">قدم الآن و انضم الى فريق MELBET.</p>
       <div class="cta-box">
         <a href="apply.html" class="btn">أريد أن أصبح وكيلًا</a>
@@ -136,9 +136,9 @@
             </div>
             <div class="sim-card">
               <small>رصيد حسابك (تجريبي)</small>
-              <b><span id="simBal">1,000</span> د.ع</b>
+              <b><span id="simBal">1,000</span> ر.ي</b>
               <div class="sim-prog"><i id="simProg"></i></div>
-              <div class="sim-card-foot"><span>متاح لسحب</span><span class="sim-pill">+<span id="simComTot">2500</span> د.ع</span></div>
+              <div class="sim-card-foot"><span>متاح لسحب</span><span class="sim-pill">+<span id="simComTot">2500</span> ر.ي</span></div>
             </div>
             <div class="sim-two">
               <button class="sim-tile" data-mode="deposit"><i>💳</i>شحن</button>
@@ -174,8 +174,8 @@
             <div class="sim-center">
               <div class="sim-ok">✓</div>
               <h4 id="simDoneTitle">تمت العملية بنجاح</h4>
-              <p><b id="simDoneAmt"></b> د.ع<br>إلى <span id="simDoneTo" dir="ltr"></span></p>
-              <div class="sim-com">عمولتك +<span id="simCom"></span> د.ع</div>
+              <p><b id="simDoneAmt"></b> ر.ي<br>إلى <span id="simDoneTo" dir="ltr"></span></p>
+              <div class="sim-com">عمولتك +<span id="simCom"></span> ر.ي</div>
               <button class="sim-go" id="simAgain">عملية جديدة</button>
               <button class="sim-link-btn" data-go="app">الرئيسية</button>
               <a class="sim-link" href="apply.html">أعجبتك؟ كن وكيلًا ←</a>
@@ -346,7 +346,7 @@
   const sim=document.getElementById('sim'); if(!sim) return;
   const scr=sim.querySelector('.sim-screen');
   const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
-  const CUR='د.ع', GOAL=30;          // currency, daily commission goal (for the bar)
+  const CUR='ر.ي', GOAL=30;          // currency, daily commission goal (for the bar)
   let bal=1000, amt=0, mode='topup', hist=[], comTot=0;
   const NAMES={topup:'شحن رصيد', transfer:'تحويل'};
 
