@@ -392,10 +392,9 @@
    if(mode==='withdraw' ? amt>comTot : amt>bal) return err.textContent=(mode==='withdraw'?'المبلغ أكبر من المتاح للسحب':'المبلغ أكبر من رصيد حسابك');
     err.textContent=''; go('wait');
     setTimeout(()=>{
-      const com=(mode==='withdraw') ? 0 : Math.round(amt*2)/100;
-if(mode==='withdraw'){ bal=bal+amt; comTot=comTot-amt; }
-else { bal=bal-amt+com; comTot=comTot+amt; }Math.round(amt*5)/100;            // ← your commission: 2% of the amount
-      bal=bal-amt+com; comTot=comTot+amt;
+           const com=(mode==='withdraw') ? 0 : Math.round(amt*2)/100;   // commission: 2%
+      if(mode==='withdraw'){ bal=bal+amt; comTot=comTot-amt; }
+      else { bal=bal-amt+com; comTot=comTot+amt; }
       const n=new Date();
       hist.unshift({mode:mode, ph:ph, amt:amt, com:com, time:n.getHours()+':'+String(n.getMinutes()).padStart(2,'0')});
      $('simDoneTitle').textContent=(mode==='withdraw'?'تم السحب بنجاح':mode==='topup'?'تم الشحن بنجاح':'تم التحويل بنجاح');
