@@ -136,9 +136,9 @@
             </div>
             <div class="sim-card">
               <small>رصيد حسابك (تجريبي)</small>
-              <b><span id="simBal">5,000</span> ر.س</b>
+              <b><span id="simBal">5,000</span> د.ع</b>
               <div class="sim-prog"><i id="simProg"></i></div>
-              <div class="sim-card-foot"><span>متاح لسحب</span><span class="sim-pill">+<span id="simComTot">0</span> ر.س</span></div>
+              <div class="sim-card-foot"><span>متاح لسحب</span><span class="sim-pill">+<span id="simComTot">0</span> د.ع</span></div>
             </div>
             <div class="sim-two">
               <button class="sim-tile" data-mode="deposit"><i>💳</i>شحن</button>
@@ -174,8 +174,8 @@
             <div class="sim-center">
               <div class="sim-ok">✓</div>
               <h4 id="simDoneTitle">تمت العملية بنجاح</h4>
-              <p><b id="simDoneAmt"></b> ر.س<br>إلى <span id="simDoneTo" dir="ltr"></span></p>
-              <div class="sim-com">عمولتك +<span id="simCom"></span> ر.س</div>
+              <p><b id="simDoneAmt"></b> د.ع<br>إلى <span id="simDoneTo" dir="ltr"></span></p>
+              <div class="sim-com">عمولتك +<span id="simCom"></span> د.ع</div>
               <button class="sim-go" id="simAgain">عملية جديدة</button>
               <button class="sim-link-btn" data-go="app">الرئيسية</button>
               <a class="sim-link" href="apply.html">أعجبتك؟ كن وكيلًا ←</a>
@@ -346,7 +346,7 @@
   const sim=document.getElementById('sim'); if(!sim) return;
   const scr=sim.querySelector('.sim-screen');
   const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
-  const CUR='ر.س', GOAL=30;          // currency, daily commission goal (for the bar)
+  const CUR='د.ع', GOAL=30;          // currency, daily commission goal (for the bar)
   let bal=5000, amt=0, mode='deposit', hist=[], comTot=0;
   const NAMES={deposit:'شحن رصيد', transfer:'تحويل', withdraw:'سحب'};
 
